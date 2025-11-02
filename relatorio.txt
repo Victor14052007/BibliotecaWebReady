@@ -1,0 +1,41 @@
+# Relatório - Etapa 6 (Refatoração e preparação para projeto web)
+
+## 1. Objetivo
+Refatorar o código do sistema desktop para separar regras de negócio e acesso a dados, aplicando princípios SOLID e preparando classes para reutilização em um futuro projeto web.
+
+## 2. Estrutura criada
+Pacotes:
+- model: classes de entidade (Livro, Usuario, Emprestimo)
+- dao: interfaces e implementações para acesso a dados (JDBC)
+- service: regras de negócio (validações simples e coordenação)
+- ui: classe de teste com main()
+- util: classe de conexão com o banco (Conexao.java)
+
+## 3. Princípios SOLID aplicados
+- **S (Single Responsibility)**: cada classe tem uma única responsabilidade:
+  - `LivroDAOImpl` — acesso a dados de livros;
+  - `LivroService` — lógica relacionada a livros (validações, fluxo).
+- **O (Open/Closed)**: DAOs são interfaces (ex.: `LivroDAO`) — se no futuro mudar a fonte de dados, implementamos outra DAO sem alterar quem usa.
+- **L (Liskov)**: interfaces DAO garantem substituibilidade entre implementações.
+- **I (Interface Segregation)**: Interfaces pequenas e específicas (LivroDAO, UsuarioDAO).
+- **D (Dependency Inversion)**: Services dependem de interfaces DAO (conceitualmente; aqui simplificamos instanciando implementação diretamente, mas a separação permite injeção futura).
+
+## 4. Refatorações realizadas
+- Separação de classes modelo (POJOs) em `model`.
+- Extração do código de acesso a dados para `dao` (removendo SQL das telas).
+- Introdução de `service` para centralizar regras (validações simples).
+- Centralização da conexão em `util.Conexao`.
+- Remoção de relacionamentos diretos entre UI e SQL (facilita migrar para web).
+
+## 5. Testes
+- `ui.TestMain` contém teste simples: cadastra, lista e registra um empréstimo.
+- Instrução para execução: rodar `TestMain` no NetBeans (Run File).
+
+## 6. Evidência GitHub
+- Criar repositório (ex.: `seunome/BibliotecaWebReady`) e fazer push dos arquivos.
+- Incluir `biblioteca.sql` e `relatorio.md`.
+
+## 7. Observações finais
+- O projeto está pronto para reutilizar `service` e `dao` em uma aplicação web (por exemplo, converter `service` em endpoints REST).
+- O design escolhido facilita a manutenção e extensibilidade.
+
